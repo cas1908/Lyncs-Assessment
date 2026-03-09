@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Event Countdown
 
-## Getting Started
+A countdown tracker for events that matter. Built with Next.js and TypeScript.
 
-First, run the development server:
+**Live demo:** [] ·
+
+---
+
+## What I Built
+
+A clean dashboard where you create countdown timers for any event — birthdays, deadlines, launches. Cards tick down in real time and shift visually as the date approaches.
+
+**Features:**
+- Create events with a name, date/time, optional description, and accent color
+- Live ticking countdowns (days / hours / minutes / seconds)
+- Urgency tiers (Critical → Soon → Upcoming → Distant) with automatic sorting
+- Past events preserved and dimmed, showing elapsed time
+- Progress bar on near-term cards
+- Two-tap delete confirmation
+- Persists via `localStorage`
+
+---
+
+## Choices I Made
+
+- **No UI library** — all styling is hand-written CSS for full control over the visual language
+- **Auto-sort by urgency** — cards rank themselves so the most pressing events always surface to the top
+- **One custom hook** (`useCountdowns`) handles all state and persistence; components are purely presentational
+
+---
+
+## What I'd Improve
+
+- Sorting/pinning control for users who want manual ordering
+- Browser notifications as events approach
+- Unit tests for the time math utilities
+
+---
+
+## Stack
+
+Next.js 15 · TypeScript · CSS custom properties · localStorage
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
